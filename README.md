@@ -1,75 +1,75 @@
-# React + TypeScript + Vite
+# Job Tracker UI Kit
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small React + TypeScript + Tailwind component library for tracking job applications, documented in Storybook.
 
-Currently, two official plugins are available:
+## Components
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Component | Stories |
+| --- | --- |
+| `StatusBadge` | Applied, Interviewing, Offer, Rejected, Ghosted, All |
+| `ApplicationCard` | With notes, Minimal, Overdue follow-up, Offer, Rejected, Ghosted, Long text, Read-only |
+| `ApplicationList` | Populated, Loading, Empty, No filter results, Single item |
+| `FilterBar` | Default, With counts, Active filter, With search, Interactive |
+| `AddApplicationForm` | Empty, Prefilled, Validation errors (play test), Submitting (play test), Without cancel |
+| `JobTracker` (page) | Default, First visit, Loading |
 
-## React Compiler
+## Setup (fresh project, ~10 minutes)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+# 1. New Vite project
+npm create vite@latest job-tracker -- --template react-ts
+cd job-tracker
+npm install
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+# 2. Tailwind v4
+npm install tailwindcss @tailwindcss/vite
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Add the plugin to `vite.config.ts`:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```ts
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+});
 ```
+
+Replace everything in `src/index.css` with:
+
+```css
+@import "tailwindcss";
+```
+
+Delete `src/App.css` and its import.
+
+```bash
+# 3. Copy this kit's src/ files into your src/ (overwrite App.tsx)
+
+# 4. Storybook
+npm create storybook@latest
+```
+
+Accept the defaults, then replace `.storybook/preview.ts` with the one in this kit (it imports the Tailwind CSS). Delete the generated `src/stories/` folder.
+
+```bash
+npm run dev        # the app
+npm run storybook  # the component library on :6006
+```
+
+## Deploy
+
+```bash
+npm run build-storybook   # outputs storybook-static/
+```
+
+Drag `storybook-static/` onto Netlify Drop, or deploy it to Vercel or GitHub Pages.
+
+## Ideas for next steps
+
+- Persist applications to `localStorage`
+- Edit/delete flow (the cards already expose `onEdit`)
+- Kanban view grouped by status
+- `npx storybook add @storybook/addon-a11y` for accessibility checks on every story
