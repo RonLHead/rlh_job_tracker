@@ -1,6 +1,8 @@
-# Job Tracker UI Kit
+# RLH Job Tracker
 
-A small React + TypeScript + Tailwind component library for tracking job applications, documented in Storybook.
+A React + TypeScript + Tailwind app for tracking job applications, with a component library documented and tested in Storybook.
+
+**[Live app](https://rlh-job-tracker.netlify.app)** · **[Storybook](https://rlh-job-tracker.netlify.app/storybook/)**
 
 ## Components
 
@@ -13,16 +15,12 @@ A small React + TypeScript + Tailwind component library for tracking job applica
 | `AddApplicationForm` | Empty, Prefilled, Validation errors (play test), Submitting (play test), Without cancel |
 | `JobTracker` (page) | Default, First visit, Loading |
 
-## Setup (fresh project, ~10 minutes)
+## Run locally
 
 ```bash
-# 1. New Vite project
-npm create vite@latest job-tracker -- --template react-ts
-cd job-tracker
 npm install
-
-# 2. Tailwind v4
-npm install tailwindcss @tailwindcss/vite
+npm run dev        # app at localhost:5173
+npm run storybook  # component library at localhost:6006
 ```
 
 Add the plugin to `vite.config.ts`:
